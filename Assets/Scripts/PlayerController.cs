@@ -19,6 +19,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float maxLookAngle;
     [SerializeField] private float lookSpeed;
 
+    [Header("Tracking object for NPC to track player")]
+    [SerializeField] private Transform headTarget;
+
     private float ySpeed;
     private float horiRot;
     private float vertRot;
@@ -67,6 +70,8 @@ public class PlayerController : MonoBehaviour
 
         moveAmount.y = ySpeed;
         charCon.Move(moveAmount * Time.deltaTime);
+
+        headTarget.position = new Vector3(transform.position.x, 3.0f, transform.position.z);
 
     }
 }
