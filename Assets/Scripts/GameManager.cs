@@ -28,6 +28,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         SpawnRandomCoin();
+        Cursor.lockState = CursorLockMode.Locked;
     }
     public void SpawnRandomCoin()
     {
