@@ -359,7 +359,7 @@ GameObject:
   - component: {fileID: 1979279708623722709}
   - component: {fileID: 4707801936140464133}
   m_Layer: 0
-  m_Name: Arm RIg
+  m_Name: Arm Rig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -416,12 +416,24 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1915024555050723318}
     - target: {fileID: 6092789590816305015, guid: 57ecf13d2ffd2a7479bc26a1e88694d8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6092789590816305015, guid: 57ecf13d2ffd2a7479bc26a1e88694d8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6092789590816305015, guid: 57ecf13d2ffd2a7479bc26a1e88694d8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6092789590816305015, guid: 57ecf13d2ffd2a7479bc26a1e88694d8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6092789590816305015, guid: 57ecf13d2ffd2a7479bc26a1e88694d8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 6092789590816305015, guid: 57ecf13d2ffd2a7479bc26a1e88694d8, type: 3}
       propertyPath: m_LocalPosition.z
@@ -454,6 +466,10 @@ PrefabInstance:
     - target: {fileID: 6092789590816305015, guid: 57ecf13d2ffd2a7479bc26a1e88694d8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6092789590816305015, guid: 57ecf13d2ffd2a7479bc26a1e88694d8, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6901273257337288141, guid: 57ecf13d2ffd2a7479bc26a1e88694d8, type: 3}
       propertyPath: m_Name
