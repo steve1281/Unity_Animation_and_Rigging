@@ -1,38 +1,41 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.GraphicsBuffer;
 
 public class NPCController : MonoBehaviour
 {
     public Animator animator;
-    public String initialState = "IsIdle";
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    Dictionary<NPCAnimationState, String> behaviors = new()
+    {
+        {NPCAnimationState.Idle, "isIdling" },
+        {NPCAnimationState.Jump, "isJumping" },
+        {NPCAnimationState.Run, "isMoving" }
+    };
+    public enum NPCAnimationState
+    {
+        Idle, Jump, Run
+    }
+
+    [SerializeField] private NPCAnimationState initialState = NPCAnimationState.Idle;
+    private NPCAnimationState currentState;
+
     void Start()
     {
         SetState(initialState);
     }
-
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        transform.LookAt(GameManager.instance.GetCoinTransform());
     }
-    public void SetState(String state)
+    public void SetState(NPCAnimationState state)
     {
-        if (animator == null)  return; 
-
-        switch (state)
-        {
-            case "isMoving":
-                animator.SetBool("isMoving", true);
-                break;
-            case "isJumping":
-                animator.SetBool("isJumping", true);
-                break;
-            default:
-                animator.SetBool("isMoving", false);
-                animator.SetBool("isJumping", false);
-                break;
-        }
+        if (animator == null) return;
+        animator.SetBool(behaviors[currentState], false);
+        animator.SetBool(behaviors[state], true);
+        currentState = state;
     }
+
+
 }

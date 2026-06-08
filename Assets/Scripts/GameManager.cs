@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.PackageManager;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -12,8 +13,17 @@ public class GameManager : MonoBehaviour
 
 
     [Header("Tracking Target")]
-    [SerializeField] private Transform armTarget; 
+    [SerializeField] private Transform armTarget;
 
+
+    public static GameManager instance;
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+        }
+    }
 
     void Start()
     {
@@ -27,6 +37,10 @@ public class GameManager : MonoBehaviour
         currentCoin = Instantiate(coinPrefab, selectedCoin.position, selectedCoin.rotation);
         currentCoin.tag = "Coin";
 
-        armTarget.position = selectedCoin.position;
+        armTarget.position = currentCoin.transform.position;
+    }
+    public Transform GetCoinTransform()
+    {
+        return currentCoin.transform;
     }
 }
