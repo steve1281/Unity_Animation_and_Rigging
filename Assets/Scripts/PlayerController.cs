@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
@@ -29,6 +30,10 @@ public class PlayerController : MonoBehaviour
     [Header("Score")]
     [SerializeField] private TextMeshProUGUI scoreValue;
 
+    [Header("Sound")]
+    private AudioSource audioSource;
+    [SerializeField] private AudioClip dingSound;
+
     private float ySpeed;
     private float horiRot;
     private float vertRot;
@@ -37,6 +42,7 @@ public class PlayerController : MonoBehaviour
     void Start()
     {
         scoreValue.text = coinCnt.ToString();
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -86,6 +92,12 @@ public class PlayerController : MonoBehaviour
         // Check if the object we collided with is tagged as "Coin"
         if (other.CompareTag("Coin"))
         {
+            if (audioSource != null && dingSound != null)
+            {
+                // PlayOneShot is best for sound effects as it prevents overlapping audio distortion
+                audioSource.PlayOneShot(dingSound);
+            }
+
             coinCnt++;
             scoreValue.text = coinCnt.ToString();
             Debug.Log("Collected Coin");
