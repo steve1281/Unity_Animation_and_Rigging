@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,6 +26,9 @@ public class PlayerController : MonoBehaviour
     [Header("Coin info")]
     [SerializeField] private int coinCnt = 0;
 
+    [Header("Score")]
+    [SerializeField] private TextMeshProUGUI scoreValue;
+
     private float ySpeed;
     private float horiRot;
     private float vertRot;
@@ -32,7 +36,7 @@ public class PlayerController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        scoreValue.text = coinCnt.ToString();
     }
 
     // Update is called once per frame
@@ -83,6 +87,7 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("Coin"))
         {
             coinCnt++;
+            scoreValue.text = coinCnt.ToString();
             Debug.Log("Collected Coin");
             Destroy(other.gameObject);
             GameManager.instance.SpawnRandomCoin();
