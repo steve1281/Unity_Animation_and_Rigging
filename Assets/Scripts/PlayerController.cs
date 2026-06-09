@@ -22,6 +22,9 @@ public class PlayerController : MonoBehaviour
     [Header("Tracking object for NPC to track player")]
     [SerializeField] private Transform headTarget;
 
+    [Header("Coin info")]
+    [SerializeField] private int coinCnt = 0;
+
     private float ySpeed;
     private float horiRot;
     private float vertRot;
@@ -73,5 +76,16 @@ public class PlayerController : MonoBehaviour
 
         headTarget.position = new Vector3(transform.position.x, 3.0f, transform.position.z);
 
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        // Check if the object we collided with is tagged as "Coin"
+        if (other.CompareTag("Coin"))
+        {
+            coinCnt++;
+            Debug.Log("Collected Coin");
+            Destroy(other.gameObject);
+            GameManager.instance.SpawnRandomCoin();
+        }
     }
 }

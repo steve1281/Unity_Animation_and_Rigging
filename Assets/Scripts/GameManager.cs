@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     [Header("Tracking Target")]
     [SerializeField] private Transform armTarget;
 
+    private Transform lastKnownCoin = null;
 
     public static GameManager instance;
     private void Awake()
@@ -39,9 +40,10 @@ public class GameManager : MonoBehaviour
         currentCoin.tag = "Coin";
 
         armTarget.position = currentCoin.transform.position;
+        lastKnownCoin = currentCoin.transform;
     }
     public Transform GetCoinTransform()
     {
-        return currentCoin.transform;
+        return lastKnownCoin;
     }
 }
