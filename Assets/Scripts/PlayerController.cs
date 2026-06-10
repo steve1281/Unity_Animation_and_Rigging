@@ -1,6 +1,6 @@
+using System;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Audio;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
@@ -84,9 +84,15 @@ public class PlayerController : MonoBehaviour
         moveAmount.y = ySpeed;
         charCon.Move(moveAmount * Time.deltaTime);
 
-        headTarget.position = new Vector3(transform.position.x, 3.0f, transform.position.z);
+        UpdateNPCHeadPosition();
+
 
     }
+    public void UpdateNPCHeadPosition()
+    {
+        headTarget.position = new Vector3(transform.position.x, 3.0f, transform.position.z);
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         // Check if the object we collided with is tagged as "Coin"
