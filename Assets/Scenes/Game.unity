@@ -337,7 +337,7 @@ GameObject:
   - component: {fileID: 64618434}
   - component: {fileID: 64618433}
   m_Layer: 5
-  m_Name: VRx UI Canvas
+  m_Name: VR UI Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2281,7 +2281,8 @@ PrefabInstance:
       value: VR Player
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4994889547383874975, guid: 556256e0d8e91074d87ec30924303044, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 465962274997730105, guid: 556256e0d8e91074d87ec30924303044, type: 3}
       insertIndex: -1
