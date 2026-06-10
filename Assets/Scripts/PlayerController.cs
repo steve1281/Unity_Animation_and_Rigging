@@ -31,8 +31,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI scoreValue;
 
     [Header("Sound")]
-    private AudioSource audioSource;
     [SerializeField] private AudioClip dingSound;
+    private AudioSource audioSource;
 
     private float ySpeed;
     private float horiRot;
